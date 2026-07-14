@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSC + VS Vaibhav Press Portal</title>
+    <style>
+        :root {
+            --primary-color: #1e3a8a;
+            --secondary-color: #0d9488;
+            --dark-color: #1f2937;
+            --light-color: #f3f4f6;
+            --danger-color: #dc2626;
+            --success-color: #16a34a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #e5e7eb;
+            color: var(--dark-color);
+            padding-bottom: 60px;
+        }
+
+        /* App Navbar */
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color), #2563eb);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+
+        .navbar .brand {
+            font-size: 22px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        .navbar .location {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 900px;
+            margin: 25px auto;
+            padding: 0 15px;
+        }
+
+        /* Tabs Navigation */
+        .tabs {
+            display: flex;
+            background: white;
+            padding: 5px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            background: none;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            color: #6b7280;
+            transition: 0.3s;
+            border-radius: 6px;
+        }
+
+        .tab-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* Card Section Styles */
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            display: none;
+        }
+
+        .card.active {
+            display: block;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            border-bottom: 2px solid #f3f4f6;
+            padding-bottom: 10px;
+            font-size: 20px;
+        }
+
+        /* Form Controls */
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-control {
+            width: 100px;
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 15px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+        }
+
+        .row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .col {
+            flex: 1;
+        }
+
+        /* Buttons */
+        .btn {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            width: 100%;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .btn-success { background-color: var(--success-color); }
+        .btn-secondary { background-color: #4b5563; }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 15px;
+        }
+
+        th {
+            background-color: #f9fafb;
+            color: #374151;
+            font-weight: 600;
+        }
+
+        /* Status Badge */
+        .badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .badge-paid { background-color: #d1fae5; color: #065f46; }
+        .badge-pending { background-color: #fee2e2; color: #991b1b; }
+
+        /* Admin Guard/Login */
+        .admin-lock {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        /* Invoice/Bill Styles (Print Optimized) */
+        #invoice-view {
+            background: white;
+            border: 2px dashed #9ca3af;
+            padding: 30px;
+            border-radius: 8px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .invoice-header {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #374151;
+            padding-bottom: 10px;
+        }
+
+        .invoice-title {
+            font-size: 22px;
+            font-weight: bold;
+            color: #111827;
+        }
+
+        .invoice-details {
+            margin-bottom: 15px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .invoice-total-row {
+            font-weight: bold;
+            font-size: 16px;
+            border-top: 2px solid #374151;
+        }
+
+        .due-alert {
+            color: var(--danger-color);
+            font-weight: bold;
+            text-align: center;
+            margin-top: 10px;
+            border: 1px solid var(--danger-color);
+            padding: 5px;
+            border-radius: 4px;
+        }
+
+        /* Footer */
+        .footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--dark-color);
+            color: #9ca3af;
+            text-align: center;
+            padding: 10px;
+            font-size: 12px;
+        }
+
+        /* Printing Adjustments */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #invoice-view, #invoice-view * {
+                visibility: visible;
+            }
+            #invoice-view {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                border: none;
+                padding: 0;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Navigation Bar -->
+    <div class="navbar">
+        <div class="brand">CSC + VS Vaibhav Press</div>
+        <div class="location">फतेहपुर, रोसड़ा</div>
+    </div>
+
+    <div class="container">
+        <!-- Navigation Tabs -->
+        <div class="tabs no-print">
+            <button class="tab-btn active" onclick="switchTab('entry-tab')">📝 न्यू एंट्री</button>
+            <button class="tab-btn" onclick="switchTab('history-tab')">📋 ग्राहक रजिस्टर</button>
+            <button class="tab-btn" onclick="switchTab('admin-tab')">⚙️ एडमिन पैनल</button>
+        </div>
+
+        <!-- TAB 1: Customer Entry Form -->
+        <div id="entry-tab" class="card active">
+            <h2>कस्टमर सर्विस एंट्री फॉर्म</h2>
+            <form id="customerForm" onsubmit="generateBill(event)">
+                <div class="row">
+                    <div class="col form-group">
+                        <label>ग्राहक का नाम *</label>
+                        <input type="text" id="custName" class="form-control" placeholder="नाम लिखें" required>
+                    </div>
+                    <div class="col form-group">
+                        <label>मोबाइल नंबर *</label>
+                        <input type="tel" id="custMobile" class="form-control" placeholder="10 अंकों का नंबर" required pattern="[0-9]{10}">
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col form-group">
+                        <label>सर्विस चुनें *</label>
+                        <select id="serviceSelect" class="form-control" onchange="updateFormRate()" required>
+                            <!-- Auto Loaded via JS -->
+                        </select>
+                    </div>
+                    <div class="col form-group">
+                        <label>रेट (₹)</label>
+                        <input type="number" id="serviceRate" class="form-control" readonly>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col form-group">
+                        <label>एडवांस दिया (₹)</label>
+                        <input type="number" id="amountPaid" class="form-control" value="0" min="0" oninput="calculatePending()">
+                    </div>
+                    <div class="col form-group">
+                        <label>बाकी राशि (₹)</label>
+                        <input type="number" id="amountPending" class="form-control" value="0" readonly>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>पेमेंट स्थिति *</label>
+                    <select id="paymentStatus" class="form-control">
+                        <option value="Paid">Paid (पूरा मिला)</option>
+                        <option value="Pending">Pending (बाकी है)</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-success">Save & Generate Bill (रसीद निकालें)</button>
+            </form>
+        </div>
+
+        <!-- TAB 2: Customer History -->
+        <div id="history-tab" class="card">
+            <h2>ग्राहक सेवा इतिहास (Register)</h2>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>तारीख</th>
+                            <th>ग्राहक का नाम</th>
+                            <th>मोबाइल</th>
+                            <th>सर्विस</th>
+                            <th>कुल रेट</th>
+                            <th>स्थिति</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyTableBody">
+                        <!-- Entries will load here dynamically -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TAB 3: Admin Panel & Rate Manager -->
+        <div id="admin-tab" class="card">
+            <!-- Login Guard -->
+            <div id="adminAuth" class="admin-lock">
+                <h2>एडमिन लॉगिन सुरक्षित क्षेत्र</h2>
+                <div class="form-group" style="max-width: 300px; margin: 0 auto 15px;">
+                    <input type="password" id="adminPass" class="form-control" placeholder="पासवर्ड डालें (1234)">
+                </div>
+                <button type="button" class="btn" style="max-width: 200px;" onclick="checkAdminPass()">लॉगिन करें</button>
+            </div>
+
+            <!-- Main Admin Content Hidden by default -->
+            <div id="adminContent" style="display: none;">
+                <h2>Manage Service Rates (रेट मैनेजर)</h2>
+                <p style="margin-bottom: 15px; font-size: 14px; color: #6b7280;">यहाँ से आप किसी भी सर्विस का रेट बदल सकते हैं, जो सीधे बिलिंग फॉर्म में काम करेगा।</p>
+                
+                <div id="rateManagerList">
+                    <!-- Dynamic rates load here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- BILL / INVOICE DISPLAY AREA (Hidden until generated) -->
+        <div id="invoiceContainer" class="card" style="margin-top: 300px; display: none;">
+            <div id="invoice-view">
+                <div class="invoice-header">
+                    <div class="invoice-title">CSC + VS VAIBHAV PRESS</div>
+                    <div style="font-size: 12px; margin-top: 4px;">डिजिटल सेवा केंद्र एवं प्रिंटिंग प्रेस</div>
+                    <div style="font-size: 12px;">स्थान: वार्ड नंबर-06, फतेहपुर, मोतीपुर, रोसड़ा</div>
+                </div>
+                
+                <div class="invoice-details">
+                    <strong>रसीद संख्या:</strong> <span id="invId"></span><br>
+                    <strong>दिनांक:</strong> <span id="invDate"></span><br>
+                    <strong>ग्राहक का नाम:</strong> <span id="invName"></span><br>
+                    <strong>मोबाइल नंबर:</strong> <span id="invMobile"></span>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>विवरण (Service)</th>
+                            <th style="text-align: right;">कुल मूल्य</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td id="invService"></td>
+                            <td id="invCost" style="text-align: right;"></td>
+                        </tr>
+                        <tr class="invoice-total-row">
+                            <td>प्राप्त राशि (Paid):</td>
+                            <td id="invPaid" style="text-align: right;"></td>
+                        </tr>
+                        <tr class="invoice-total-row">
+                            <td>शेष राशि (Due):</td>
+                            <td id="invDue" style="text-align: right;"></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div id="dueAlertContainer"></div>
+
+                <div style="text-align: center; margin-top: 25px; font-size: 12px; border-top: 1px dashed #9ca3af; padding-top: 10px;">
+                    कम्यूटर जनरेटेड रसीद - हस्ताक्षर की आवश्यकता नहीं है।<br>
+                    <strong>जय माता दी! हमारे यहाँ आने के लिए धन्यवाद।</strong>
+                </div>
+            </div>
+            
+            <div class="row no-print" style="margin-top: 20px;">
+                <div class="col"><button class="btn btn-secondary" onclick="closeInvoice()">बंद करें</button></div>
+                <div class="col"><button class="btn btn-success" onclick="window.print()">Print Bill (प्रिंट करें)</button></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky Footer -->
+    <div class="footer no-print">
+        &copy; 2026 CSC + VS Vaibhav Press | फतेहपुर, रोसड़ा | Powered by Vaibhav Systems
+    </div>
+
+    <script>
+        // Initial Database Setup (Rates Local Storage)
+        const defaultRates = {
+            "Pan Card": 180,
+            "Aadhar Print / Lamination": 30,
+            "Flex Banner Printing": 12,
+            "Shadi Card (Wedding Card)": 15,
+            "Pamphelts / Handbills": 2,
+            "Visiting Card (100 Nos)": 350
+        };
+
+        if (!localStorage.getItem('serviceRates')) {
+            localStorage.setItem('serviceRates', JSON.stringify(defaultRates));
+        }
+
+        // Load Register Entries
+        let customerEntries = JSON.parse(localStorage.getItem('customerEntries')) || [];
+
+        // Application Navigation Logic
+        function switchTab(tabId) {
+            document.querySelectorAll('.card').forEach(card => card.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(tabId).classList.add('active');
+            
+            // Highlight current button
+            const btnIndex = tabId === 'entry-tab' ? 0 : tabId === 'history-tab' ? 1 : 2;
+            document.querySelectorAll('.tab-btn')[btnIndex].classList.add('active');
+            
+            // Auto hide invoice window if switching tabs
+            document.getElementById('invoiceContainer').style.display = 'none';
+
+            if(tabId === 'entry-tab') loadServicesDropdown();
+            if(tabId === 'history-tab') renderHistoryTable();
+            if(tabId === 'admin-tab') loadAdminRatesManager();
+        }
+
+        // Dropdown Population
+        function loadServicesDropdown() {
+            const select = document.getElementById('serviceSelect');
+            const rates = JSON.parse(localStorage.getItem('serviceRates'));
+            select.innerHTML = '';
+            
+            for (let service in rates) {
+                let opt = document.createElement('option');
+                opt.value = service;
+                opt.innerText = service;
+                select.appendChild(opt);
+            }
+            updateFormRate();
+        }
+
+        function updateFormRate() {
+            const service = document.getElementById('serviceSelect').value;
+            const rates = JSON.parse(localStorage.getItem('serviceRates'));
+            document.getElementById('serviceRate').value = rates[service];
+            calculatePending();
+        }
+
+        function calculatePending() {
+            const rate = parseFloat(document.getElementById('serviceRate').value) || 0;
+            const paid = parseFloat(document.getElementById('amountPaid').value) || 0;
+            const pending = rate - paid;
+            document.getElementById('amountPending').value = pending >= 0 ? pending : 0;
+            
+            // Update selection dropdown for status automatically based on values
+            const statusSelect = document.getElementById('paymentStatus');
+            if (pending <= 0) {
+                statusSelect.value = "Paid";
+            } else {
+                statusSelect.value = "Pending";
+            }
+        }
+
+        // Bill and Data Storage Handling
+        function generateBill(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('custName').value;
+            const mobile = document.getElementById('custMobile').value;
+            const service = document.getElementById('serviceSelect').value;
+            const rate = document.getElementById('serviceRate').value;
+            const paid = document.getElementById('amountPaid').value;
+            const pending = document.getElementById('amountPending').value;
+            const status = document.getElementById('paymentStatus').value;
+            const dateStr = new Date().toLocaleDateString('hi-IN') + " " + new Date().toLocaleTimeString('en-US', {hour: '2-digit', minute:'2-digit'});
+            const invoiceId = "VP-" + Math.floor(100000 + Math.random() * 900000);
+
+            // Create record
+            const newEntry = {
+                id: invoiceId,
+                date: dateStr,
+                name: name,
+                mobile: mobile,
+                service: service,
+                rate: rate,
+                status: status
+            };
+
+            customerEntries.unshift(newEntry); // Latest on top
+            localStorage.setItem('customerEntries', JSON.stringify(customerEntries));
+
+            // Load values to Bill UI
+            document.getElementById('invId').innerText = invoiceId;
+            document.getElementById('invDate').innerText = dateStr;
+            document.getElementById('invName').innerText = name;
+            document.getElementById('invMobile').innerText = mobile;
+            document.getElementById('invService').innerText = service;
+            document.getElementById('invCost').innerText = "₹" + rate;
+            document.getElementById('invPaid').innerText = "₹" + paid;
+            document.getElementById('invDue').innerText = "₹" + pending;
+
+            // Trigger Red alert tag if cash is left pending
+            const alertBox = document.getElementById('dueAlertContainer');
+            if(parseFloat(pending) > 0) {
+                alertBox.innerHTML = `<div class="due-alert">⚠️ बकाया राशि शेष है: ₹${pending}</div>`;
+            } else {
+      
